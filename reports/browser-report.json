@@ -1,0 +1,1104 @@
+{
+  "manifests": [
+    {
+      "entry": "storefront-9209e8c6.js",
+      "entries": {
+        "storefront": "storefront-9209e8c6.js"
+      },
+      "style": "store-0a219e4d3bc8eca2.css",
+      "id": "356fb2373e859c02e338fb27915f6bb83ad7cfb0d26e813ecae0a33fdb04f14d",
+      "mode": "full",
+      "assets": {
+        "store-0a219e4d3bc8eca2.css": {
+          "bytes": 5995,
+          "gzip": 1983,
+          "brotli": 1644,
+          "type": "text/css; charset=utf-8"
+        },
+        "storefront-9209e8c6.js": {
+          "bytes": 24369,
+          "gzip": 7781,
+          "brotli": 6467,
+          "type": "text/javascript; charset=utf-8",
+          "imports": [],
+          "dynamic": [],
+          "feature": [
+            "batches.js",
+            "cart.js",
+            "client.js",
+            "contract.js",
+            "purchase.js",
+            "review.js",
+            "storefront.js"
+          ]
+        }
+      },
+      "initial": [
+        "storefront-9209e8c6.js"
+      ],
+      "initialGzip": 7781,
+      "featureGzip": 7781
+    },
+    {
+      "entry": "storefront-0bea43b3.js",
+      "entries": {
+        "storefront": "storefront-0bea43b3.js",
+        "correction": "correction-d06ea7c2.js"
+      },
+      "style": "store-0a219e4d3bc8eca2.css",
+      "id": "19a1dde36d22ea9f5c85d09ed8e08df734dc2cab6c46d1068d3ff14059f746ec",
+      "mode": "split",
+      "assets": {
+        "store-0a219e4d3bc8eca2.css": {
+          "bytes": 5995,
+          "gzip": 1983,
+          "brotli": 1644,
+          "type": "text/css; charset=utf-8"
+        },
+        "storefront-0bea43b3.js": {
+          "bytes": 6011,
+          "gzip": 2286,
+          "brotli": 1867,
+          "type": "text/javascript; charset=utf-8",
+          "imports": [
+            "client-194a71b8.js"
+          ],
+          "dynamic": [
+            "batches-200e910b.js",
+            "purchase-6feeb622.js"
+          ],
+          "feature": [
+            "cart.js",
+            "storefront.js"
+          ]
+        },
+        "correction-d06ea7c2.js": {
+          "bytes": 8041,
+          "gzip": 3135,
+          "brotli": 2579,
+          "type": "text/javascript; charset=utf-8",
+          "imports": [
+            "client-194a71b8.js"
+          ],
+          "dynamic": [],
+          "feature": [
+            "correction.js"
+          ]
+        },
+        "client-194a71b8.js": {
+          "bytes": 2036,
+          "gzip": 979,
+          "brotli": 790,
+          "type": "text/javascript; charset=utf-8",
+          "imports": [],
+          "dynamic": [],
+          "feature": [
+            "client.js",
+            "contract.js"
+          ]
+        },
+        "batches-200e910b.js": {
+          "bytes": 1436,
+          "gzip": 790,
+          "brotli": 649,
+          "type": "text/javascript; charset=utf-8",
+          "imports": [
+            "client-194a71b8.js"
+          ],
+          "dynamic": [],
+          "feature": [
+            "batches.js"
+          ]
+        },
+        "purchase-6feeb622.js": {
+          "bytes": 15167,
+          "gzip": 4986,
+          "brotli": 4090,
+          "type": "text/javascript; charset=utf-8",
+          "imports": [
+            "client-194a71b8.js"
+          ],
+          "dynamic": [],
+          "feature": [
+            "purchase.js",
+            "review.js"
+          ]
+        }
+      },
+      "initial": [
+        "storefront-0bea43b3.js",
+        "client-194a71b8.js"
+      ],
+      "initialGzip": 3265,
+      "featureGzip": 12176
+    }
+  ],
+  "profiles": [
+    {
+      "workload": "desk",
+      "cards": 6,
+      "mode": "full",
+      "browser": "141.0.7390.37",
+      "commitMs": 415.77362500000004,
+      "metrics": {
+        "firstViewMs": 99.19999999925494,
+        "navigation": 1806,
+        "firstViewBytes": 11786,
+        "startupJavaScript": [
+          "storefront-9209e8c6.js"
+        ],
+        "assetRequests": [
+          {
+            "path": "/assets/store-0a219e4d3bc8eca2.css",
+            "start": 27.09999999962747,
+            "duration": 31.5,
+            "network": 1944,
+            "encoded": 1644,
+            "decoded": 5995
+          },
+          {
+            "path": "/assets/storefront-9209e8c6.js",
+            "start": 27.09999999962747,
+            "duration": 41,
+            "network": 6767,
+            "encoded": 6467,
+            "decoded": 24369
+          }
+        ],
+        "detailLatency": 32,
+        "quoteReady": 1.799999998882413,
+        "longTasks": [],
+        "blocking": 0
+      },
+      "phases": [
+        {
+          "label": "catalogue",
+          "ms": 99.19999999925494,
+          "start": 0,
+          "finish": 99.19999999925494,
+          "transferred": 9980,
+          "scripts": [
+            {
+              "name": "storefront-9209e8c6.js",
+              "network": 6767
+            }
+          ],
+          "tasks": []
+        },
+        {
+          "label": "batch",
+          "ms": 32,
+          "start": 154.5,
+          "finish": 186.5,
+          "transferred": 624,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "cart",
+          "ms": 1.799999998882413,
+          "start": 336.30000000074506,
+          "finish": 338.09999999962747,
+          "transferred": 577,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "quotation",
+          "ms": 27.09999999962747,
+          "start": 413.80000000074506,
+          "finish": 440.90000000037253,
+          "transferred": 854,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "commit",
+          "ms": 30.199999999254942,
+          "start": 516.8000000007451,
+          "finish": 547,
+          "transferred": 847,
+          "scripts": [],
+          "tasks": []
+        }
+      ],
+      "recovery": {
+        "path": "/api/order/req-3fdce301-b8a6-462a-baea-0a6ce980f211",
+        "modal": 143,
+        "original": "已确认 · order-1展馆自提 · 11月16日确认编号 req-3c3d2204-0813-47d9-89ad-b4cb8a719b73展品数量确认批次真空甜糯玉米6 盒corn-early × 6商品小计¥156.00发运费用¥0.00合计¥156.00下载供货确认清单",
+        "recovered": "已确认 · order-2展馆自提 · 11月16日确认编号 req-3fdce301-b8a6-462a-baea-0a6ce980f211展品数量确认批次真空甜糯玉米6 盒corn-late × 6商品小计¥156.00发运费用¥0.00合计¥156.00下载供货确认清单"
+      },
+      "api": [
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "status": 201,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "status": 409,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "status": 201,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/req-3fdce301-b8a6-462a-baea-0a6ce980f211",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/packing/req-3fdce301-b8a6-462a-baea-0a6ce980f211",
+          "status": 200,
+          "bytes": 0
+        }
+      ],
+      "observed": "公开目录、旧报价409、晚批次重新确认与找回单据均正确"
+    },
+    {
+      "workload": "slow-mobile",
+      "cards": 106,
+      "mode": "full",
+      "browser": "141.0.7390.37",
+      "commitMs": 873.5894590000007,
+      "metrics": {
+        "firstViewMs": 651.3000000007451,
+        "navigation": 1806,
+        "firstViewBytes": 24267,
+        "startupJavaScript": [
+          "storefront-9209e8c6.js"
+        ],
+        "assetRequests": [
+          {
+            "path": "/assets/store-0a219e4d3bc8eca2.css",
+            "start": 152.7000000011176,
+            "duration": 162.59999999962747,
+            "network": 1944,
+            "encoded": 1644,
+            "decoded": 5995
+          },
+          {
+            "path": "/assets/storefront-9209e8c6.js",
+            "start": 152.80000000074506,
+            "duration": 221.90000000037253,
+            "network": 6767,
+            "encoded": 6467,
+            "decoded": 24369
+          }
+        ],
+        "detailLatency": 156.09999999962747,
+        "quoteReady": 3.800000000745058,
+        "longTasks": [],
+        "blocking": 0
+      },
+      "phases": [
+        {
+          "label": "catalogue",
+          "ms": 651.3000000007451,
+          "start": 0,
+          "finish": 651.3000000007451,
+          "transferred": 22461,
+          "scripts": [
+            {
+              "name": "storefront-9209e8c6.js",
+              "network": 6767
+            }
+          ],
+          "tasks": []
+        },
+        {
+          "label": "batch",
+          "ms": 156.09999999962747,
+          "start": 720,
+          "finish": 876.0999999996275,
+          "transferred": 624,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "cart",
+          "ms": 3.800000000745058,
+          "start": 1017.5,
+          "finish": 1021.3000000007451,
+          "transferred": 0,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "quotation",
+          "ms": 144.40000000037253,
+          "start": 1287.300000000745,
+          "finish": 1431.7000000011176,
+          "transferred": 854,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "commit",
+          "ms": 150.40000000037253,
+          "start": 1518.300000000745,
+          "finish": 1668.7000000011176,
+          "transferred": 847,
+          "scripts": [],
+          "tasks": []
+        }
+      ],
+      "recovery": {
+        "path": "/api/order/req-6f21ed4e-0a5c-4ed2-9ce4-a92c15bb26cc",
+        "modal": 700.3000000007451,
+        "original": "已确认 · order-1展馆自提 · 11月16日确认编号 req-6dc49fe6-2564-415f-b3ba-79b6aef1c9a2展品数量确认批次真空甜糯玉米6 盒corn-early × 6商品小计¥156.00发运费用¥0.00合计¥156.00下载供货确认清单",
+        "recovered": "已确认 · order-2展馆自提 · 11月16日确认编号 req-6f21ed4e-0a5c-4ed2-9ce4-a92c15bb26cc展品数量确认批次真空甜糯玉米6 盒corn-late × 6商品小计¥156.00发运费用¥0.00合计¥156.00下载供货确认清单"
+      },
+      "api": [
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "status": 201,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "status": 409,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "status": 201,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/req-6f21ed4e-0a5c-4ed2-9ce4-a92c15bb26cc",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/packing/req-6f21ed4e-0a5c-4ed2-9ce4-a92c15bb26cc",
+          "status": 200,
+          "bytes": 0
+        }
+      ],
+      "observed": "公开目录、旧报价409、晚批次重新确认与找回单据均正确"
+    },
+    {
+      "workload": "desk",
+      "cards": 6,
+      "mode": "split",
+      "browser": "141.0.7390.37",
+      "commitMs": 369.2403340000001,
+      "metrics": {
+        "firstViewMs": 119.19999999925494,
+        "navigation": 1806,
+        "firstViewBytes": 8276,
+        "startupJavaScript": [
+          "storefront-0bea43b3.js",
+          "client-194a71b8.js"
+        ],
+        "assetRequests": [
+          {
+            "path": "/assets/store-0a219e4d3bc8eca2.css",
+            "start": 27.199999999254942,
+            "duration": 29.40000000037253,
+            "network": 1944,
+            "encoded": 1644,
+            "decoded": 5995
+          },
+          {
+            "path": "/assets/storefront-0bea43b3.js",
+            "start": 27.40000000037253,
+            "duration": 30.899999998509884,
+            "network": 2167,
+            "encoded": 1867,
+            "decoded": 6011
+          },
+          {
+            "path": "/assets/client-194a71b8.js",
+            "start": 70,
+            "duration": 23.699999999254942,
+            "network": 1090,
+            "encoded": 790,
+            "decoded": 2036
+          },
+          {
+            "path": "/assets/batches-200e910b.js",
+            "start": 162.09999999962747,
+            "duration": 26.59999999962747,
+            "network": 949,
+            "encoded": 649,
+            "decoded": 1436
+          },
+          {
+            "path": "/assets/purchase-6feeb622.js",
+            "start": 325.59999999962747,
+            "duration": 27.300000000745058,
+            "network": 4390,
+            "encoded": 4090,
+            "decoded": 15167
+          }
+        ],
+        "detailLatency": 60,
+        "quoteReady": 29.699999999254942,
+        "longTasks": [],
+        "blocking": 0
+      },
+      "phases": [
+        {
+          "label": "catalogue",
+          "ms": 119.19999999925494,
+          "start": 0,
+          "finish": 119.19999999925494,
+          "transferred": 6470,
+          "scripts": [
+            {
+              "name": "storefront-0bea43b3.js",
+              "network": 2167
+            },
+            {
+              "name": "client-194a71b8.js",
+              "network": 1090
+            }
+          ],
+          "tasks": []
+        },
+        {
+          "label": "batch",
+          "ms": 60,
+          "start": 162,
+          "finish": 222,
+          "transferred": 1573,
+          "scripts": [
+            {
+              "name": "batches-200e910b.js",
+              "network": 949
+            }
+          ],
+          "tasks": []
+        },
+        {
+          "label": "cart",
+          "ms": 29.699999999254942,
+          "start": 325.40000000037253,
+          "finish": 355.09999999962747,
+          "transferred": 4967,
+          "scripts": [
+            {
+              "name": "purchase-6feeb622.js",
+              "network": 4390
+            }
+          ],
+          "tasks": []
+        },
+        {
+          "label": "quotation",
+          "ms": 30.40000000037253,
+          "start": 458.5,
+          "finish": 488.90000000037253,
+          "transferred": 854,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "commit",
+          "ms": 31,
+          "start": 563.7999999988824,
+          "finish": 594.7999999988824,
+          "transferred": 847,
+          "scripts": [],
+          "tasks": []
+        }
+      ],
+      "recovery": {
+        "path": "/api/order/req-6a673c2c-7c13-4a82-8f41-886699a9fd2d",
+        "modal": 191.69999999925494,
+        "original": "已确认 · order-1展馆自提 · 11月16日确认编号 req-432adde8-5317-4ba9-9869-cd380134fc00展品数量确认批次真空甜糯玉米6 盒corn-early × 6商品小计¥156.00发运费用¥0.00合计¥156.00下载供货确认清单",
+        "recovered": "已确认 · order-2展馆自提 · 11月16日确认编号 req-6a673c2c-7c13-4a82-8f41-886699a9fd2d展品数量确认批次真空甜糯玉米6 盒corn-late × 6商品小计¥156.00发运费用¥0.00合计¥156.00下载供货确认清单"
+      },
+      "api": [
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "status": 201,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "status": 409,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "status": 201,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/req-6a673c2c-7c13-4a82-8f41-886699a9fd2d",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/packing/req-6a673c2c-7c13-4a82-8f41-886699a9fd2d",
+          "status": 200,
+          "bytes": 0
+        }
+      ],
+      "observed": "公开目录、旧报价409、晚批次重新确认与找回单据均正确"
+    },
+    {
+      "workload": "slow-mobile",
+      "cards": 106,
+      "mode": "split",
+      "browser": "141.0.7390.37",
+      "commitMs": 885.9601670000011,
+      "metrics": {
+        "firstViewMs": 772.0999999996275,
+        "navigation": 1806,
+        "firstViewBytes": 20757,
+        "startupJavaScript": [
+          "storefront-0bea43b3.js",
+          "client-194a71b8.js"
+        ],
+        "assetRequests": [
+          {
+            "path": "/assets/store-0a219e4d3bc8eca2.css",
+            "start": 153.80000000074506,
+            "duration": 162.2999999988824,
+            "network": 1944,
+            "encoded": 1644,
+            "decoded": 5995
+          },
+          {
+            "path": "/assets/storefront-0bea43b3.js",
+            "start": 154,
+            "duration": 176.5,
+            "network": 2167,
+            "encoded": 1867,
+            "decoded": 6011
+          },
+          {
+            "path": "/assets/client-194a71b8.js",
+            "start": 361.5,
+            "duration": 134.59999999962747,
+            "network": 1090,
+            "encoded": 790,
+            "decoded": 2036
+          },
+          {
+            "path": "/assets/batches-200e910b.js",
+            "start": 830.4000000003725,
+            "duration": 129.7999999988824,
+            "network": 949,
+            "encoded": 649,
+            "decoded": 1436
+          },
+          {
+            "path": "/assets/purchase-6feeb622.js",
+            "start": 1227.0999999996275,
+            "duration": 153.40000000037253,
+            "network": 4390,
+            "encoded": 4090,
+            "decoded": 15167
+          }
+        ],
+        "detailLatency": 284.7999999988824,
+        "quoteReady": 159.59999999962747,
+        "longTasks": [],
+        "blocking": 0
+      },
+      "phases": [
+        {
+          "label": "catalogue",
+          "ms": 772.0999999996275,
+          "start": 0,
+          "finish": 772.0999999996275,
+          "transferred": 18951,
+          "scripts": [
+            {
+              "name": "storefront-0bea43b3.js",
+              "network": 2167
+            },
+            {
+              "name": "client-194a71b8.js",
+              "network": 1090
+            }
+          ],
+          "tasks": []
+        },
+        {
+          "label": "batch",
+          "ms": 284.7999999988824,
+          "start": 829.4000000003725,
+          "finish": 1114.199999999255,
+          "transferred": 1573,
+          "scripts": [
+            {
+              "name": "batches-200e910b.js",
+              "network": 949
+            }
+          ],
+          "tasks": []
+        },
+        {
+          "label": "cart",
+          "ms": 159.59999999962747,
+          "start": 1226,
+          "finish": 1385.5999999996275,
+          "transferred": 4390,
+          "scripts": [
+            {
+              "name": "purchase-6feeb622.js",
+              "network": 4390
+            }
+          ],
+          "tasks": []
+        },
+        {
+          "label": "quotation",
+          "ms": 160.2000000011176,
+          "start": 2078.5999999996275,
+          "finish": 2238.800000000745,
+          "transferred": 854,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "commit",
+          "ms": 153.30000000074506,
+          "start": 2310.5999999996275,
+          "finish": 2463.9000000003725,
+          "transferred": 847,
+          "scripts": [],
+          "tasks": []
+        }
+      ],
+      "recovery": {
+        "path": "/api/order/req-7fba2e9b-4199-436e-a8d7-a1c2673b1392",
+        "modal": 953.8999999985099,
+        "original": "已确认 · order-1展馆自提 · 11月16日确认编号 req-f42e9d88-1aa8-4913-ac77-53cc8eee4160展品数量确认批次真空甜糯玉米6 盒corn-early × 6商品小计¥156.00发运费用¥0.00合计¥156.00下载供货确认清单",
+        "recovered": "已确认 · order-2展馆自提 · 11月16日确认编号 req-7fba2e9b-4199-436e-a8d7-a1c2673b1392展品数量确认批次真空甜糯玉米6 盒corn-late × 6商品小计¥156.00发运费用¥0.00合计¥156.00下载供货确认清单"
+      },
+      "api": [
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "status": 201,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "status": 409,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "status": 201,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/req-7fba2e9b-4199-436e-a8d7-a1c2673b1392",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "method": "GET",
+          "path": "/api/packing/req-7fba2e9b-4199-436e-a8d7-a1c2673b1392",
+          "status": 200,
+          "bytes": 0
+        }
+      ],
+      "observed": "公开目录、旧报价409、晚批次重新确认与找回单据均正确"
+    }
+  ],
+  "comparisons": [
+    {
+      "workload": "desk",
+      "traffic": {
+        "GET /api/catalog 200": {
+          "calls": 4,
+          "bytes": 0
+        },
+        "GET /api/delivery 200": {
+          "calls": 3,
+          "bytes": 0
+        },
+        "GET /api/order/<key> 200": {
+          "calls": 1,
+          "bytes": 0
+        },
+        "GET /api/packing/<key> 200": {
+          "calls": 1,
+          "bytes": 0
+        },
+        "GET /api/product/corn 200": {
+          "calls": 2,
+          "bytes": 0
+        },
+        "POST /api/orders 201": {
+          "calls": 2,
+          "bytes": 0
+        },
+        "POST /api/orders 409": {
+          "calls": 1,
+          "bytes": 0
+        },
+        "POST /api/quote 200": {
+          "calls": 3,
+          "bytes": 0
+        }
+      },
+      "savedBytes": 3510,
+      "browseDifference": 20,
+      "detailDifference": 28,
+      "cartDifference": 27.90000000037253,
+      "commitDifference": -46.53329099999996,
+      "workDifference": 0
+    },
+    {
+      "workload": "slow-mobile",
+      "traffic": {
+        "GET /api/catalog 200": {
+          "calls": 4,
+          "bytes": 0
+        },
+        "GET /api/delivery 200": {
+          "calls": 3,
+          "bytes": 0
+        },
+        "GET /api/order/<key> 200": {
+          "calls": 1,
+          "bytes": 0
+        },
+        "GET /api/packing/<key> 200": {
+          "calls": 1,
+          "bytes": 0
+        },
+        "GET /api/product/corn 200": {
+          "calls": 2,
+          "bytes": 0
+        },
+        "POST /api/orders 201": {
+          "calls": 2,
+          "bytes": 0
+        },
+        "POST /api/orders 409": {
+          "calls": 1,
+          "bytes": 0
+        },
+        "POST /api/quote 200": {
+          "calls": 3,
+          "bytes": 0
+        }
+      },
+      "savedBytes": 3510,
+      "browseDifference": 120.79999999888241,
+      "detailDifference": 128.69999999925494,
+      "cartDifference": 155.7999999988824,
+      "commitDifference": 12.370708000000377,
+      "workDifference": 0
+    }
+  ]
+}

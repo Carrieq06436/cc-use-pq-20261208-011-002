@@ -1,0 +1,93 @@
+{
+  "entry": "storefront-0bea43b3.js",
+  "entries": {
+    "storefront": "storefront-0bea43b3.js",
+    "correction": "correction-d06ea7c2.js"
+  },
+  "style": "store-0a219e4d3bc8eca2.css",
+  "id": "19a1dde36d22ea9f5c85d09ed8e08df734dc2cab6c46d1068d3ff14059f746ec",
+  "mode": "split",
+  "assets": {
+    "store-0a219e4d3bc8eca2.css": {
+      "bytes": 5995,
+      "gzip": 1983,
+      "brotli": 1644,
+      "type": "text/css; charset=utf-8"
+    },
+    "storefront-0bea43b3.js": {
+      "bytes": 6011,
+      "gzip": 2286,
+      "brotli": 1867,
+      "type": "text/javascript; charset=utf-8",
+      "imports": [
+        "client-194a71b8.js"
+      ],
+      "dynamic": [
+        "batches-200e910b.js",
+        "purchase-6feeb622.js"
+      ],
+      "feature": [
+        "cart.js",
+        "storefront.js"
+      ]
+    },
+    "correction-d06ea7c2.js": {
+      "bytes": 8041,
+      "gzip": 3135,
+      "brotli": 2579,
+      "type": "text/javascript; charset=utf-8",
+      "imports": [
+        "client-194a71b8.js"
+      ],
+      "dynamic": [],
+      "feature": [
+        "correction.js"
+      ]
+    },
+    "client-194a71b8.js": {
+      "bytes": 2036,
+      "gzip": 979,
+      "brotli": 790,
+      "type": "text/javascript; charset=utf-8",
+      "imports": [],
+      "dynamic": [],
+      "feature": [
+        "client.js",
+        "contract.js"
+      ]
+    },
+    "batches-200e910b.js": {
+      "bytes": 1436,
+      "gzip": 790,
+      "brotli": 649,
+      "type": "text/javascript; charset=utf-8",
+      "imports": [
+        "client-194a71b8.js"
+      ],
+      "dynamic": [],
+      "feature": [
+        "batches.js"
+      ]
+    },
+    "purchase-6feeb622.js": {
+      "bytes": 15167,
+      "gzip": 4986,
+      "brotli": 4090,
+      "type": "text/javascript; charset=utf-8",
+      "imports": [
+        "client-194a71b8.js"
+      ],
+      "dynamic": [],
+      "feature": [
+        "purchase.js",
+        "review.js"
+      ]
+    }
+  },
+  "initial": [
+    "storefront-0bea43b3.js",
+    "client-194a71b8.js"
+  ],
+  "initialGzip": 3265,
+  "featureGzip": 12176
+}

@@ -6,8 +6,12 @@ import {catalogueWithExtra} from './catalog.js';
 import {demand, identity, MarketError} from './contract.js';
 import {options} from './delivery.js';
 import {openLedger} from './ledger.js';
-import {dispatchSheet} from './manifest.js';
-import {shell} from '../web/shell.js';
+import {dispatchSheet,replacementSheet} from './manifest.js';
+import {shell,correctionShell} from '../web/shell.js';
+
+const SECURITY_HEADERS = {
+  'Content-Security-Policy':"default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+};
 
 function send(response,status,type,body,headers={}) {
   const bytes = Buffer.from(body);
@@ -84,7 +88,12 @@ export async function startMarket(directory,{port=0, extra=0, archive, persist} 
     }
     if (url.pathname === '/') {
       send(response,200,'text/html; charset=utf-8',shell(manifest),{
-        'Content-Security-Policy':"default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+        ...SECURITY_HEADERS,
+        'X-Release':manifest.id,
+      });
+    } else if (url.pathname === '/corrections' || url.pathname === '/correction') {
+      send(response,200,'text/html; charset=utf-8',correctionShell(manifest),{
+        ...SECURITY_HEADERS,
         'X-Release':manifest.id,
       });
     } else if (url.pathname === '/api/catalog') {
@@ -94,14 +103,33 @@ export async function startMarket(directory,{port=0, extra=0, archive, persist} 
       json(response,200,ledger.inspect(identity(url.pathname.slice(13),'商品编号')));
     } else if (url.pathname === '/api/delivery') {
       json(response,200,{destinations:options()});
+    } else if (url.pathname === '/api/corrections' || url.pathname === '/api/correction') {
+      json(response,200,ledger.correctionBoard());
     } else if (url.pathname.startsWith('/api/order/')) {
-      json(response,200,ledger.lookup(identity(url.pathname.slice(11),'确认编号')));
+      json(response,200,ledger.orderView(identity(url.pathname.slice(11),'确认编号')));
     } else if (url.pathname.startsWith('/api/packing/')) {
       const id = identity(url.pathname.slice('/api/packing/'.length),'确认编号');
       const receipt = ledger.lookup(id);
       send(response,200,'text/csv; charset=utf-8',dispatchSheet(receipt),{
         'Content-Disposition':'attachment; filename="'+receipt.number+'.csv"',
       });
+    } else if (url.pathname.startsWith('/api/replacement-sheet/') ||
+      url.pathname.startsWith('/api/supplement-sheet/')) {
+      const prefix = url.pathname.startsWith('/api/replacement-sheet/')
+        ? '/api/replacement-sheet/' : '/api/supplement-sheet/';
+      const id = identity(url.pathname.slice(prefix.length),'确认编号');
+      const receipt = ledger.lookup(id);
+      const replacement = ledger.latestReplacement(id);
+      if (!replacement) throw new MarketError(404,'REPLACEMENT_MISSING','该单据还没有已接受的补配结果');
+      send(response,200,'text/csv; charset=utf-8',replacementSheet(receipt,replacement),{
+        'Content-Disposition':'attachment; filename="'+receipt.number+'-replacement.csv"',
+      });
+    } else if (url.pathname.startsWith('/api/replacement/') ||
+      url.pathname.startsWith('/api/supplement/')) {
+      const prefix = url.pathname.startsWith('/api/replacement/')
+        ? '/api/replacement/' : '/api/supplement/';
+      const id = identity(url.pathname.slice(prefix.length),'确认编号');
+      json(response,200,ledger.replacementsFor(id));
     } else if (url.pathname === '/favicon.ico') {
       response.writeHead(204);
       response.end();
@@ -123,6 +151,15 @@ export async function startMarket(directory,{port=0, extra=0, archive, persist} 
       } else if (request.method === 'POST' && url.pathname === '/api/orders') {
         const receipt = await ledger.confirm(await body(request));
         json(response,receipt.repeated ? 200 : 201,receipt);
+      } else if (request.method === 'POST' &&
+        (url.pathname === '/api/corrections' || url.pathname === '/api/correction')) {
+        const record = await ledger.addCorrection(await body(request));
+        json(response,record.repeated ? 200 : 201,record);
+      } else if (request.method === 'POST' &&
+        (url.pathname === '/api/replacements' || url.pathname === '/api/replacement' ||
+         url.pathname === '/api/supplements')) {
+        const result = await ledger.acceptReplacement(await body(request));
+        json(response,result.repeated ? 200 : 201,result);
       } else throw new MarketError(405,'METHOD','此操作不受支持');
     } catch (error) {
       const known = error instanceof MarketError;

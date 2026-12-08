@@ -24,16 +24,23 @@ export function initialChunks(manifest) {
   return [...visited];
 }
 
-export async function build(directory, mode='split') {
+export async function build(directory, mode='split', {correction=true} = {}) {
   if (!['split','full'].includes(mode)) throw new Error('未知的发布模式');
   await mkdir(directory,{recursive:true});
-  const input = fileURLToPath(new URL('../web/storefront.js',import.meta.url));
+  const storefrontInput = fileURLToPath(new URL('../web/storefront.js',import.meta.url));
+  const correctionInput = fileURLToPath(new URL('../web/correction.js',import.meta.url));
+  // 合包对照仍只构建订货台入口；拆包发布额外产出独立的场务更正入口，
+  // 保证普通目录首屏闭包不包含更正工具。
+  const input = mode === 'full' || !correction
+    ? {storefront:storefrontInput}
+    : {storefront:storefrontInput, correction:correctionInput};
   const styleBytes = await readFile(new URL('../web/store.css',import.meta.url));
   const sha = data => createHash('sha256').update(data).digest('hex');
   const style = 'store-'+sha(styleBytes).slice(0,16)+'.css';
   const bundle = await rollup({input});
   const assets = {[style]:describe(style,styleBytes)};
   let entry;
+  const entries = {};
   const digest = createHash('sha256').update(styleBytes);
   await writeFile(join(directory,style),styleBytes);
   try {
@@ -44,7 +51,11 @@ export async function build(directory, mode='split') {
     for (const item of output.output) {
       if (item.type !== 'chunk') throw new Error('未预期的构建文件');
       const raw = Buffer.from(item.code);
-      if (item.isEntry) entry = item.fileName;
+      if (item.isEntry) {
+        const features = Object.keys(item.modules).map(path => path.split('/').at(-1));
+        if (features.includes('correction.js')) entries.correction = item.fileName;
+        else { entry = item.fileName; entries.storefront = item.fileName; }
+      }
       digest.update(item.fileName).update(raw);
       assets[item.fileName] = describe(item.fileName,raw,{imports:item.imports,dynamic:item.dynamicImports,
         feature:Object.keys(item.modules).map(path => path.split('/').at(-1)).sort()});
@@ -54,7 +65,7 @@ export async function build(directory, mode='split') {
     await bundle.close();
   }
   if (!entry) throw new Error('缺少浏览器入口');
-  const manifest = {entry,style,id:digest.digest('hex'),mode,assets};
+  const manifest = {entry,entries,style,id:digest.digest('hex'),mode,assets};
   manifest.initial = initialChunks(manifest);
   manifest.initialGzip = manifest.initial.reduce((sum,key) => sum + assets[key].gzip,0);
   manifest.featureGzip = Object.values(assets).filter(item => 'imports' in item)

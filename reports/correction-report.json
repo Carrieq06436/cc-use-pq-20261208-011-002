@@ -1,0 +1,926 @@
+{
+  "generatedAt": "2026-12-08T16:40:52.468Z",
+  "browser": "141.0.7390.37",
+  "chromiumExecutable": "/ms-playwright/chromium-1194/chrome-linux/chrome",
+  "build": {
+    "id": "19a1dde36d22ea9f5c85d09ed8e08df734dc2cab6c46d1068d3ff14059f746ec",
+    "entry": "storefront-0bea43b3.js",
+    "correctionEntry": "correction-d06ea7c2.js",
+    "initial": [
+      "storefront-0bea43b3.js",
+      "client-194a71b8.js"
+    ]
+  },
+  "checks": [
+    {
+      "name": "A 更正登记返回 201 且记录批次/新到期",
+      "ok": true,
+      "evidence": {
+        "correction": {
+          "id": "corr-b5a30422-235c-47ca-85f8-25b8944ffc30",
+          "lot": "corn-early",
+          "expiry": 3,
+          "note": "发运前标签复核仍在售卖期内",
+          "seq": 1,
+          "repeated": false
+        }
+      }
+    },
+    {
+      "name": "A 影响清单判定可照原安排履行",
+      "ok": true,
+      "evidence": {
+        "impactExcerpt": "order-1 · 展馆自提 · 到货 11月15日确认编号 corn-ok-day0可照原安排履行订货行采购量行状态批次到期核对补配建议真空甜糯玉米（corn）6 盒不受影响corn-early×6：11月19日→11月18日✓—"
+      }
+    },
+    {
+      "name": "A 买手单据显示更正后仍满足售卖期",
+      "ok": true,
+      "evidence": {
+        "reviewExcerpt": "批次到期更正复核更正后仍满足原到货与售卖期承诺，本单可照原安排履行更正后仍满足原到货与售卖期承诺，本单可照原安排履行真空甜糯玉米 · 6 盒到货日 11月15日，到货后需保留 3 天售卖期；受影响数量 0 盒.承诺批次数量标签到期更正后到期要求不早于保质期核对corn-early6 盒11月19日11月18日11月18日仍满足"
+      }
+    },
+    {
+      "name": "A 无需补配按钮",
+      "ok": true
+    },
+    {
+      "name": "A 原供货清单仍是当时的 corn-early 快照",
+      "ok": true,
+      "evidence": {
+        "filename": "order-1.csv",
+        "text": "﻿\"供货确认\",\"order-1\"\r\n\"确认编号\",\"corn-ok-day0\"\r\n\"配送地\",\"展馆自提\"\r\n\"到货日\",\"11月15日\"\r\n\"商品小计\",\"¥156.00\"\r\n\"发运费用\",\"¥0.00\"\r\n\"合计\",\"¥156.00\"\r\n\r\n\"温层\",\"发货\",\"到货\",\"数量\",\"运费\"\r\n\"冷藏\",\"11月15日\",\"11月15日\",\"6\",\"¥0.00\"\r\n\r\n\"温层\",\"商品编号\",\"展品\",\"计量单位\",\"批次\",\"批次数量\",\"到期\"\r\n\"冷藏\",\"corn\",\"真空甜糯玉米\",\"盒\",\"corn-early\",\"6\",\"11月19日\"\r\n",
+        "sha256": "4ee3ea2d9c16f2e75296e14d05c2e9c7a10a18f431b758ec3d96a8d52b102556",
+        "bytes": 442
+      }
+    },
+    {
+      "name": "A 不存在补配结果",
+      "ok": true
+    },
+    {
+      "name": "A 买手核对过程未请求补配接口",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "B 影响清单判定受影响并给出 corn-late 补配建议",
+      "ok": true,
+      "evidence": {
+        "impactExcerpt": "order-1 · 展馆自提 · 到货 11月16日确认编号 corn-bad-day1受影响 · 待补配订货行采购量行状态批次到期核对补配建议真空甜糯玉米（corn）6 盒受影响 6corn-early×6：11月19日→11月18日✗可补配：corn-late×6已有合格补配方案；买手在订货台“找回单据”后可核对并接受。"
+      }
+    },
+    {
+      "name": "B 接受前显示失效核对与 corn-late 候选方案",
+      "ok": true,
+      "evidence": {
+        "beforeReviewExcerpt": "批次到期更正复核原承诺继续保留 · 存在待处理的受影响行原承诺继续保留 · 存在待处理的受影响行真空甜糯玉米 · 6 盒到货日 11月16日，到货后需保留 3 天售卖期；受影响数量 6 盒.承诺批次数量标签到期更正后到期要求不早于保质期核对corn-early6 盒11月19日11月18日11月19日已不满足核对建议：按到期先后选用以下替代批次，仍满足原到货日与售卖期承诺。补配批次可补数量到期方案corn-late6 盒11月24日选用核对并接受补配"
+      }
+    },
+    {
+      "name": "B 接受前存在可用的接受按钮",
+      "ok": true
+    },
+    {
+      "name": "B 接受前下载的原供货清单仍只含 corn-early",
+      "ok": true,
+      "evidence": {
+        "packing": {
+          "filename": "order-1.csv",
+          "text": "﻿\"供货确认\",\"order-1\"\r\n\"确认编号\",\"corn-bad-day1\"\r\n\"配送地\",\"展馆自提\"\r\n\"到货日\",\"11月16日\"\r\n\"商品小计\",\"¥156.00\"\r\n\"发运费用\",\"¥0.00\"\r\n\"合计\",\"¥156.00\"\r\n\r\n\"温层\",\"发货\",\"到货\",\"数量\",\"运费\"\r\n\"冷藏\",\"11月16日\",\"11月16日\",\"6\",\"¥0.00\"\r\n\r\n\"温层\",\"商品编号\",\"展品\",\"计量单位\",\"批次\",\"批次数量\",\"到期\"\r\n\"冷藏\",\"corn\",\"真空甜糯玉米\",\"盒\",\"corn-early\",\"6\",\"11月19日\"\r\n",
+          "sha256": "68a368951c5b23ee0e4e2128f241d3a00a47374cb4aa8b1f26d19bcec7be180a",
+          "bytes": 443
+        }
+      }
+    },
+    {
+      "name": "B 接受前补配清单不存在（404）",
+      "ok": true,
+      "evidence": {
+        "message": "该单据还没有已接受的补配结果",
+        "code": "REPLACEMENT_MISSING"
+      }
+    },
+    {
+      "name": "B 接受请求为 201 且返回 corn-late×6 补配结果",
+      "ok": true,
+      "evidence": {
+        "request": {
+          "id": "repl-b88be0a7-14b6-4169-9143-1824606a0648",
+          "requestId": "corn-bad-day1",
+          "proof": "9f4113afce7202501026068dbe9b7e5a31f57d97a3f45efacb7a3c5cda1e0f9e"
+        },
+        "response": {
+          "id": "repl-b88be0a7-14b6-4169-9143-1824606a0648",
+          "requestId": "corn-bad-day1",
+          "number": "order-1",
+          "proof": "9f4113afce7202501026068dbe9b7e5a31f57d97a3f45efacb7a3c5cda1e0f9e",
+          "correctionIds": [
+            "corr-222ab0ba-1210-41da-84ad-4c1debbc80d2"
+          ],
+          "lines": [
+            {
+              "sku": "corn",
+              "name": "真空甜糯玉米",
+              "unit": "盒",
+              "quantity": 6,
+              "originals": [
+                {
+                  "id": "corn-early",
+                  "quantity": 6,
+                  "expiry": 4
+                }
+              ],
+              "allocations": [
+                {
+                  "id": "corn-late",
+                  "quantity": 6,
+                  "expiry": 9
+                }
+              ]
+            }
+          ],
+          "seq": 1,
+          "repeated": false
+        }
+      }
+    },
+    {
+      "name": "B 接受后显示补配结果且原确认批次仍保留",
+      "ok": true,
+      "evidence": {
+        "afterReviewExcerpt": "批次到期更正复核已接受补配，按补配结果履行已接受补配，按补配结果履行真空甜糯玉米 · 6 盒到货日 11月16日，到货后需保留 3 天售卖期；受影响数量 6 盒.承诺批次数量标签到期更正后到期要求不早于保质期核对corn-early6 盒11月19日11月18日11月19日已不满足暂无满足原承诺的替代批次（可用 2 盒；批次耗尽 1）。单据保留原承诺，标记待处理。补配结果 · repl-b88be0a7-14b6-4169-9143-1824606a0648补配登记号 repl-b88be0a7-14b6-4169-9143-1824606a0648；原供货清单与确认凭据保持不变。真空甜糯玉米 · 补配 6 盒补配批次补配数量补配到期corn-late6 盒11月24日下载补配供货清单"
+      }
+    },
+    {
+      "name": "B 补配清单下载内容为 corn-late 且含原批次对照",
+      "ok": true,
+      "evidence": {
+        "filename": "order-1-replacement.csv",
+        "text": "﻿\"补配供货确认\",\"order-1\"\r\n\"原订货单\",\"order-1\"\r\n\"确认编号\",\"corn-bad-day1\"\r\n\"补配登记号\",\"repl-b88be0a7-14b6-4169-9143-1824606a0648\"\r\n\"配送地\",\"展馆自提\"\r\n\"原到货日\",\"11月16日\"\r\n\r\n\"商品编号\",\"展品\",\"计量单位\",\"需补配数量\",\"原承诺批次\",\"补配批次\",\"补配数量\",\"补配到期\"\r\n\"corn\",\"真空甜糯玉米\",\"盒\",\"6\",\"corn-early × 6（11月19日到期）\",\"corn-late\",\"6\",\"11月24日\"\r\n",
+        "sha256": "85e0baa0f66894b7b160c71f328184c2a459a273904e7d23a51a0f2da98cf044",
+        "bytes": 444
+      }
+    },
+    {
+      "name": "B 接受后原供货清单字节不变（原凭据冻结）",
+      "ok": true,
+      "evidence": {
+        "beforeSha": "68a368951c5b23ee0e4e2128f241d3a00a47374cb4aa8b1f26d19bcec7be180a",
+        "afterSha": "68a368951c5b23ee0e4e2128f241d3a00a47374cb4aa8b1f26d19bcec7be180a"
+      }
+    },
+    {
+      "name": "B 同一补配请求重复提交返回 200 repeated",
+      "ok": true,
+      "evidence": {
+        "id": "repl-b88be0a7-14b6-4169-9143-1824606a0648",
+        "requestId": "corn-bad-day1",
+        "number": "order-1",
+        "proof": "9f4113afce7202501026068dbe9b7e5a31f57d97a3f45efacb7a3c5cda1e0f9e",
+        "correctionIds": [
+          "corr-222ab0ba-1210-41da-84ad-4c1debbc80d2"
+        ],
+        "lines": [
+          {
+            "sku": "corn",
+            "name": "真空甜糯玉米",
+            "unit": "盒",
+            "quantity": 6,
+            "originals": [
+              {
+                "id": "corn-early",
+                "quantity": 6,
+                "expiry": 4
+              }
+            ],
+            "allocations": [
+              {
+                "id": "corn-late",
+                "quantity": 6,
+                "expiry": 9
+              }
+            ]
+          }
+        ],
+        "seq": 1,
+        "repeated": true
+      }
+    },
+    {
+      "name": "B 补配只扣一次：corn-early=0、corn-late=2",
+      "ok": true,
+      "evidence": [
+        {
+          "id": "corn-early",
+          "quantity": 0,
+          "expiry": 4,
+          "ready": 0
+        },
+        {
+          "id": "corn-late",
+          "quantity": 2,
+          "expiry": 9,
+          "ready": 1
+        }
+      ]
+    },
+    {
+      "name": "B 旧方案指纹再次确认被 409 拒绝并返回新方案",
+      "ok": true,
+      "evidence": {
+        "status": 409,
+        "code": "REPLACEMENT_CHANGED"
+      }
+    },
+    {
+      "name": "B 买手接受流程未下载更正工具或 /api/corrections 办理数据",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "重启后更正记录仍在（expiry=3）",
+      "ok": true,
+      "evidence": [
+        {
+          "id": "corr-222ab0ba-1210-41da-84ad-4c1debbc80d2",
+          "lot": "corn-early",
+          "expiry": 3,
+          "note": "",
+          "seq": 1
+        }
+      ]
+    },
+    {
+      "name": "重启后单据复核为 REPLACED 且补配批次为 corn-late×6",
+      "ok": true,
+      "evidence": "REPLACED"
+    },
+    {
+      "name": "重启后可查到补配结果记录",
+      "ok": true,
+      "evidence": {
+        "requestId": "corn-bad-day1",
+        "number": "order-1",
+        "results": [
+          {
+            "id": "repl-b88be0a7-14b6-4169-9143-1824606a0648",
+            "requestId": "corn-bad-day1",
+            "number": "order-1",
+            "proof": "9f4113afce7202501026068dbe9b7e5a31f57d97a3f45efacb7a3c5cda1e0f9e",
+            "correctionIds": [
+              "corr-222ab0ba-1210-41da-84ad-4c1debbc80d2"
+            ],
+            "lines": [
+              {
+                "sku": "corn",
+                "name": "真空甜糯玉米",
+                "unit": "盒",
+                "quantity": 6,
+                "originals": [
+                  {
+                    "id": "corn-early",
+                    "quantity": 6,
+                    "expiry": 4
+                  }
+                ],
+                "allocations": [
+                  {
+                    "id": "corn-late",
+                    "quantity": 6,
+                    "expiry": 9
+                  }
+                ]
+              }
+            ],
+            "seq": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "重启后原供货清单仍是 corn-early 快照且内容哈希一致",
+      "ok": true,
+      "evidence": {
+        "restartSha": "fbaaf71172689f04a147efd4ef0f96b8bc6cc43d35e659acd0a46b5be61451e3",
+        "beforeSha": "fbaaf71172689f04a147efd4ef0f96b8bc6cc43d35e659acd0a46b5be61451e3"
+      }
+    },
+    {
+      "name": "重启后补配清单仍可下载且为 corn-late",
+      "ok": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "name": "重启后库存扣减结果保持 [0,2]",
+      "ok": true,
+      "evidence": [
+        {
+          "id": "corn-early",
+          "quantity": 0,
+          "expiry": 4,
+          "ready": 0
+        },
+        {
+          "id": "corn-late",
+          "quantity": 2,
+          "expiry": 9,
+          "ready": 1
+        }
+      ]
+    },
+    {
+      "name": "普通目录浏览未请求更正页面/接口/更正工具脚本",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "首屏与批次交互加载的脚本均不属于更正入口",
+      "ok": true,
+      "evidence": [
+        {
+          "path": "/assets/storefront-0bea43b3.js",
+          "network": 2167,
+          "decoded": 6011
+        },
+        {
+          "path": "/assets/client-194a71b8.js",
+          "network": 1090,
+          "decoded": 2036
+        },
+        {
+          "path": "/assets/batches-200e910b.js",
+          "network": 949,
+          "decoded": 1436
+        }
+      ]
+    },
+    {
+      "name": "服务端访问日志同样没有更正办理流量",
+      "ok": true,
+      "evidence": []
+    },
+    {
+      "name": "首页 HTML 只引用订货台入口，不引用更正入口脚本",
+      "ok": true,
+      "evidence": {
+        "entry": "storefront-0bea43b3.js",
+        "correctionEntry": "correction-d06ea7c2.js"
+      }
+    }
+  ],
+  "cases": {
+    "stillSatisfies": {
+      "archive": "/tmp/harvest-correction-check-mdIski/case-a/orders.json",
+      "seed": {
+        "number": "order-1",
+        "requestId": "corn-ok-day0",
+        "lots": [
+          {
+            "id": "corn-early",
+            "quantity": 6,
+            "expiry": 4
+          }
+        ]
+      },
+      "correction": {
+        "id": "corr-b5a30422-235c-47ca-85f8-25b8944ffc30",
+        "lot": "corn-early",
+        "expiry": 3,
+        "note": "发运前标签复核仍在售卖期内",
+        "seq": 1,
+        "repeated": false
+      },
+      "impactExcerpt": "order-1 · 展馆自提 · 到货 11月15日确认编号 corn-ok-day0可照原安排履行订货行采购量行状态批次到期核对补配建议真空甜糯玉米（corn）6 盒不受影响corn-early×6：11月19日→11月18日✓—",
+      "reviewExcerpt": "批次到期更正复核更正后仍满足原到货与售卖期承诺，本单可照原安排履行更正后仍满足原到货与售卖期承诺，本单可照原安排履行真空甜糯玉米 · 6 盒到货日 11月15日，到货后需保留 3 天售卖期；受影响数量 0 盒.承诺批次数量标签到期更正后到期要求不早于保质期核对corn-early6 盒11月19日11月18日11月18日仍满足",
+      "packing": {
+        "filename": "order-1.csv",
+        "text": "﻿\"供货确认\",\"order-1\"\r\n\"确认编号\",\"corn-ok-day0\"\r\n\"配送地\",\"展馆自提\"\r\n\"到货日\",\"11月15日\"\r\n\"商品小计\",\"¥156.00\"\r\n\"发运费用\",\"¥0.00\"\r\n\"合计\",\"¥156.00\"\r\n\r\n\"温层\",\"发货\",\"到货\",\"数量\",\"运费\"\r\n\"冷藏\",\"11月15日\",\"11月15日\",\"6\",\"¥0.00\"\r\n\r\n\"温层\",\"商品编号\",\"展品\",\"计量单位\",\"批次\",\"批次数量\",\"到期\"\r\n\"冷藏\",\"corn\",\"真空甜糯玉米\",\"盒\",\"corn-early\",\"6\",\"11月19日\"\r\n",
+        "sha256": "4ee3ea2d9c16f2e75296e14d05c2e9c7a10a18f431b758ec3d96a8d52b102556",
+        "bytes": 442
+      },
+      "traffic": [
+        {
+          "method": "GET",
+          "path": "/assets/store-0a219e4d3bc8eca2.css",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/correction-d06ea7c2.js",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/store-0a219e4d3bc8eca2.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/assets/correction-d06ea7c2.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/assets/client-194a71b8.js",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/client-194a71b8.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/corrections",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/corrections",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/corrections",
+          "postData": "{\"id\":\"corr-b5a30422-235c-47ca-85f8-25b8944ffc30\",\"lot\":\"corn-early\",\"expiry\":3,\"note\":\"发运前标签复核仍在售卖期内\"}"
+        },
+        {
+          "method": "POST",
+          "path": "/api/corrections",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/corrections",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/corrections",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/assets/store-0a219e4d3bc8eca2.css",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/store-0a219e4d3bc8eca2.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/assets/storefront-0bea43b3.js",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/storefront-0bea43b3.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/assets/client-194a71b8.js",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/client-194a71b8.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/assets/purchase-6feeb622.js",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/purchase-6feeb622.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/corn-ok-day0",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/corn-ok-day0",
+          "status": 200
+        }
+      ]
+    },
+    "expiredAndReplaced": {
+      "archive": "/tmp/harvest-correction-check-mdIski/case-b/orders.json",
+      "correction": {
+        "id": "corr-222ab0ba-1210-41da-84ad-4c1debbc80d2",
+        "lot": "corn-early",
+        "expiry": 3,
+        "note": "",
+        "seq": 1,
+        "repeated": false
+      },
+      "before": {
+        "reviewExcerpt": "批次到期更正复核原承诺继续保留 · 存在待处理的受影响行原承诺继续保留 · 存在待处理的受影响行真空甜糯玉米 · 6 盒到货日 11月16日，到货后需保留 3 天售卖期；受影响数量 6 盒.承诺批次数量标签到期更正后到期要求不早于保质期核对corn-early6 盒11月19日11月18日11月19日已不满足核对建议：按到期先后选用以下替代批次，仍满足原到货日与售卖期承诺。补配批次可补数量到期方案corn-late6 盒11月24日选用核对并接受补配",
+        "packing": {
+          "filename": "order-1.csv",
+          "text": "﻿\"供货确认\",\"order-1\"\r\n\"确认编号\",\"corn-bad-day1\"\r\n\"配送地\",\"展馆自提\"\r\n\"到货日\",\"11月16日\"\r\n\"商品小计\",\"¥156.00\"\r\n\"发运费用\",\"¥0.00\"\r\n\"合计\",\"¥156.00\"\r\n\r\n\"温层\",\"发货\",\"到货\",\"数量\",\"运费\"\r\n\"冷藏\",\"11月16日\",\"11月16日\",\"6\",\"¥0.00\"\r\n\r\n\"温层\",\"商品编号\",\"展品\",\"计量单位\",\"批次\",\"批次数量\",\"到期\"\r\n\"冷藏\",\"corn\",\"真空甜糯玉米\",\"盒\",\"corn-early\",\"6\",\"11月19日\"\r\n",
+          "sha256": "68a368951c5b23ee0e4e2128f241d3a00a47374cb4aa8b1f26d19bcec7be180a",
+          "bytes": 443
+        }
+      },
+      "accept": {
+        "request": {
+          "id": "repl-b88be0a7-14b6-4169-9143-1824606a0648",
+          "requestId": "corn-bad-day1",
+          "proof": "9f4113afce7202501026068dbe9b7e5a31f57d97a3f45efacb7a3c5cda1e0f9e"
+        },
+        "status": 201,
+        "response": {
+          "id": "repl-b88be0a7-14b6-4169-9143-1824606a0648",
+          "requestId": "corn-bad-day1",
+          "number": "order-1",
+          "proof": "9f4113afce7202501026068dbe9b7e5a31f57d97a3f45efacb7a3c5cda1e0f9e",
+          "correctionIds": [
+            "corr-222ab0ba-1210-41da-84ad-4c1debbc80d2"
+          ],
+          "lines": [
+            {
+              "sku": "corn",
+              "name": "真空甜糯玉米",
+              "unit": "盒",
+              "quantity": 6,
+              "originals": [
+                {
+                  "id": "corn-early",
+                  "quantity": 6,
+                  "expiry": 4
+                }
+              ],
+              "allocations": [
+                {
+                  "id": "corn-late",
+                  "quantity": 6,
+                  "expiry": 9
+                }
+              ]
+            }
+          ],
+          "seq": 1,
+          "repeated": false
+        }
+      },
+      "after": {
+        "reviewExcerpt": "批次到期更正复核已接受补配，按补配结果履行已接受补配，按补配结果履行真空甜糯玉米 · 6 盒到货日 11月16日，到货后需保留 3 天售卖期；受影响数量 6 盒.承诺批次数量标签到期更正后到期要求不早于保质期核对corn-early6 盒11月19日11月18日11月19日已不满足暂无满足原承诺的替代批次（可用 2 盒；批次耗尽 1）。单据保留原承诺，标记待处理。补配结果 · repl-b88be0a7-14b6-4169-9143-1824606a0648补配登记号 repl-b88be0a7-14b6-4169-9143-1824606a0648；原供货清单与确认凭据保持不变。真空甜糯玉米 · 补配 6 盒补配批次补配数量补配到期corn-late6 盒11月24日下载补配供货清单",
+        "replacement": {
+          "filename": "order-1-replacement.csv",
+          "text": "﻿\"补配供货确认\",\"order-1\"\r\n\"原订货单\",\"order-1\"\r\n\"确认编号\",\"corn-bad-day1\"\r\n\"补配登记号\",\"repl-b88be0a7-14b6-4169-9143-1824606a0648\"\r\n\"配送地\",\"展馆自提\"\r\n\"原到货日\",\"11月16日\"\r\n\r\n\"商品编号\",\"展品\",\"计量单位\",\"需补配数量\",\"原承诺批次\",\"补配批次\",\"补配数量\",\"补配到期\"\r\n\"corn\",\"真空甜糯玉米\",\"盒\",\"6\",\"corn-early × 6（11月19日到期）\",\"corn-late\",\"6\",\"11月24日\"\r\n",
+          "sha256": "85e0baa0f66894b7b160c71f328184c2a459a273904e7d23a51a0f2da98cf044",
+          "bytes": 444
+        },
+        "packingShaUnchanged": true
+      },
+      "duplicate": {
+        "status": 200,
+        "body": {
+          "id": "repl-b88be0a7-14b6-4169-9143-1824606a0648",
+          "requestId": "corn-bad-day1",
+          "number": "order-1",
+          "proof": "9f4113afce7202501026068dbe9b7e5a31f57d97a3f45efacb7a3c5cda1e0f9e",
+          "correctionIds": [
+            "corr-222ab0ba-1210-41da-84ad-4c1debbc80d2"
+          ],
+          "lines": [
+            {
+              "sku": "corn",
+              "name": "真空甜糯玉米",
+              "unit": "盒",
+              "quantity": 6,
+              "originals": [
+                {
+                  "id": "corn-early",
+                  "quantity": 6,
+                  "expiry": 4
+                }
+              ],
+              "allocations": [
+                {
+                  "id": "corn-late",
+                  "quantity": 6,
+                  "expiry": 9
+                }
+              ]
+            }
+          ],
+          "seq": 1,
+          "repeated": true
+        }
+      },
+      "stale": {
+        "status": 409,
+        "code": "REPLACEMENT_CHANGED"
+      },
+      "stock": [
+        {
+          "id": "corn-early",
+          "quantity": 0,
+          "expiry": 4,
+          "ready": 0
+        },
+        {
+          "id": "corn-late",
+          "quantity": 2,
+          "expiry": 9,
+          "ready": 1
+        }
+      ],
+      "buyerTraffic": [
+        {
+          "method": "GET",
+          "path": "/",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/assets/store-0a219e4d3bc8eca2.css",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/storefront-0bea43b3.js",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/store-0a219e4d3bc8eca2.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/assets/storefront-0bea43b3.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/assets/client-194a71b8.js",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/client-194a71b8.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/assets/purchase-6feeb622.js",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/purchase-6feeb622.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/corn-bad-day1",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/corn-bad-day1",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/replacements",
+          "postData": "{\"id\":\"repl-b88be0a7-14b6-4169-9143-1824606a0648\",\"requestId\":\"corn-bad-day1\",\"proof\":\"9f4113afce7202501026068dbe9b7e5a31f57d97a3f45efacb7a3c5cda1e0f9e\"}"
+        },
+        {
+          "method": "POST",
+          "path": "/api/replacements",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/corn-bad-day1",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/corn-bad-day1",
+          "status": 200
+        }
+      ],
+      "buyerResources": [
+        {
+          "path": "/assets/store-0a219e4d3bc8eca2.css",
+          "network": 1944,
+          "decoded": 5995
+        },
+        {
+          "path": "/assets/storefront-0bea43b3.js",
+          "network": 2167,
+          "decoded": 6011
+        },
+        {
+          "path": "/assets/client-194a71b8.js",
+          "network": 1090,
+          "decoded": 2036
+        },
+        {
+          "path": "/assets/purchase-6feeb622.js",
+          "network": 4390,
+          "decoded": 15167
+        }
+      ],
+      "opsTraffic": [
+        {
+          "method": "GET",
+          "path": "/corrections",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/corrections",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/assets/store-0a219e4d3bc8eca2.css",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/correction-d06ea7c2.js",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/store-0a219e4d3bc8eca2.css",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/assets/correction-d06ea7c2.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/assets/client-194a71b8.js",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/assets/client-194a71b8.js",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/corrections",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/corrections",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/corrections",
+          "postData": "{\"id\":\"corr-222ab0ba-1210-41da-84ad-4c1debbc80d2\",\"lot\":\"corn-early\",\"expiry\":3,\"note\":\"\"}"
+        },
+        {
+          "method": "POST",
+          "path": "/api/corrections",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/corrections",
+          "postData": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/corrections",
+          "status": 200
+        }
+      ]
+    },
+    "restart": {
+      "corrections": [
+        {
+          "id": "corr-222ab0ba-1210-41da-84ad-4c1debbc80d2",
+          "lot": "corn-early",
+          "expiry": 3,
+          "note": "",
+          "seq": 1
+        }
+      ],
+      "reviewState": "REPLACED",
+      "replacementIds": [
+        "repl-b88be0a7-14b6-4169-9143-1824606a0648"
+      ],
+      "packingCsvHash": "fbaaf71172689f04a147efd4ef0f96b8bc6cc43d35e659acd0a46b5be61451e3",
+      "stock": [
+        {
+          "id": "corn-early",
+          "quantity": 0,
+          "expiry": 4,
+          "ready": 0
+        },
+        {
+          "id": "corn-late",
+          "quantity": 2,
+          "expiry": 9,
+          "ready": 1
+        }
+      ]
+    },
+    "ordinaryBrowse": {
+      "paths": [
+        "/",
+        "/assets/store-0a219e4d3bc8eca2.css",
+        "/assets/storefront-0bea43b3.js",
+        "/assets/client-194a71b8.js",
+        "/api/catalog",
+        "/assets/batches-200e910b.js",
+        "/api/product/corn"
+      ],
+      "scriptAssets": [
+        {
+          "path": "/assets/storefront-0bea43b3.js",
+          "network": 2167,
+          "decoded": 6011
+        },
+        {
+          "path": "/assets/client-194a71b8.js",
+          "network": 1090,
+          "decoded": 2036
+        },
+        {
+          "path": "/assets/batches-200e910b.js",
+          "network": 949,
+          "decoded": 1436
+        }
+      ],
+      "correctionRequests": [],
+      "serverCorrectionTraffic": [],
+      "firstViewMark": 23.300000000745058
+    }
+  },
+  "pageErrors": [],
+  "summary": {
+    "checks": 30,
+    "allPassed": true,
+    "report": "/workspace/reports/correction-report.json"
+  }
+}

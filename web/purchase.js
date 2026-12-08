@@ -1,5 +1,6 @@
 import {businessDay,money} from '../market/contract.js';
 import {action,element,labelled,request,table,totals} from './client.js';
+import {createReviewSection} from './review.js';
 
 const recoveryKey = 'harvest-receipt-v1';
 
@@ -34,7 +35,7 @@ function displayQuote(quote) {
   return container;
 }
 
-function displayReceipt(receipt) {
+function displayReceipt(receipt,{onReviewChanged,signal} = {}) {
   const section = element('section','',{id:'receipt','data-number':receipt.number});
   section.append(element('h3','已确认 · '+receipt.number),
     element('p',receipt.destination+' · '+businessDay(receipt.day)),
@@ -46,6 +47,14 @@ function displayReceipt(receipt) {
     element('a','下载供货确认清单',{
       href:'/api/packing/'+encodeURIComponent(receipt.requestId),id:'packing-download',download:'',
     }));
+  const review = receipt.review;
+  const touched = review?.lines?.some(line => line.parcels.some(parcel => parcel.corrected));
+  if (review && touched) {
+    section.append(createReviewSection(review,{
+      signal,
+      onChanged:() => onReviewChanged?.(),
+    }));
+  }
   return section;
 }
 
@@ -185,12 +194,29 @@ export function mount(host, cart) {
       const receipt = await request('/api/order/'+encodeURIComponent(restore.value.trim()),
         {signal:controller.signal});
       if (disposed || token !== recoveryId || version !== dirty) return;
-      result.replaceChildren(displayReceipt(receipt));
+      result.replaceChildren(displayReceipt(receipt,{onReviewChanged:refreshOrder,
+        signal:controller.signal}));
       active = null;
       status.textContent = '已找回原确认单据';
       controls();
     } catch (error) {
       if (!disposed && token === recoveryId && version === dirty) status.textContent = error.message;
+    }
+  }
+
+  // 接受补配后按同一确认编号重新取回单据，展示最新补配结果而不改动原凭据。
+  async function refreshOrder() {
+    const key = restore.value.trim();
+    if (!key) return;
+    try {
+      const receipt = await request('/api/order/'+encodeURIComponent(key),{signal:controller.signal});
+      if (disposed) return;
+      result.replaceChildren(displayReceipt(receipt,{onReviewChanged:refreshOrder,
+        signal:controller.signal}));
+      status.textContent = '补配结果已更新';
+      controls();
+    } catch (error) {
+      if (!disposed && error.name !== 'AbortError') status.textContent = error.message;
     }
   }
 

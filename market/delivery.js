@@ -12,6 +12,12 @@ export function endpoint(id) {
   return site;
 }
 
+export function endpointByLabel(label) {
+  const site = destinations.find(item => item.label === label);
+  demand(site,422,'UNKNOWN_DESTINATION','该配送点暂无服务');
+  return site;
+}
+
 export function options() {
   return destinations.map(({id,label,bands,days,skip}) => ({
     id,label,bands:[...bands],days,skip:[...skip],

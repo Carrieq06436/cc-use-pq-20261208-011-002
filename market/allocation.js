@@ -6,7 +6,7 @@ export function fingerprint(value) {
   return createHash('sha256').update(JSON.stringify(value)).digest('hex');
 }
 
-function eligible(lots, slot, life, inventory) {
+export function eligibleLots(lots, slot, life, inventory) {
   const available = [];
   const excluded = {notReady:0, shelfLife:0, depleted:0};
   for (const lot of lots) {
@@ -44,7 +44,7 @@ function quoteLine(catalog, inventory, pickup, request) {
   if (request.quantity < min) return {...row,issue:'MINIMUM'};
   const slot = evaluateDelivery(pickup.destination,pickup.day,band);
   if (slot.reason) return {...row,issue:slot.reason};
-  const {available,excluded} = eligible(catalog.lots(sku),slot,life,inventory);
+  const {available,excluded} = eligibleLots(catalog.lots(sku),slot,life,inventory);
   const amount = available.reduce((sum,lot) => sum + lot.quantity,0);
   if (amount < request.quantity) {
     return {...row,issue:'UNAVAILABLE',available:amount,excluded,dispatch:slot.dispatch,arrival:slot.day};

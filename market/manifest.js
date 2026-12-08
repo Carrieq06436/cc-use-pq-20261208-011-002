@@ -56,3 +56,29 @@ export function dispatchSheet(receipt) {
   }
   return separators(sheet);
 }
+
+// 补配结果清单与原供货清单分开出具：原确认凭据保持不动，补配批次另行列示。
+export function replacementSheet(receipt, replacement) {
+  const sheet = [
+    ['补配供货确认', replacement.number ?? receipt.number],
+    ['原订货单', receipt.number],
+    ['确认编号', receipt.requestId],
+    ['补配登记号', replacement.id],
+    ['配送地', receipt.destination],
+    ['原到货日', businessDay(receipt.day)],
+    [],
+    ['商品编号','展品','计量单位','需补配数量','原承诺批次','补配批次','补配数量','补配到期'],
+  ];
+  for (const line of replacement.lines) {
+    const originalText = line.originals?.length
+      ? line.originals.map(item => item.id+' × '+item.quantity+'（'+businessDay(item.expiry)+'到期）').join('，')
+      : '';
+    for (const alloc of line.allocations) {
+      sheet.push([
+        line.sku, line.name, line.unit, line.quantity,
+        originalText, alloc.id, alloc.quantity, businessDay(alloc.expiry),
+      ]);
+    }
+  }
+  return separators(sheet);
+}
